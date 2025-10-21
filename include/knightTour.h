@@ -1,0 +1,64 @@
+#pragma once
+/**
+ * @file knightTour.h
+ * @author your name (you@domain.com)
+ * @brief
+ * @version 0.1
+ * @date 2025-10-08
+ *
+ * @copyright Copyright (c) 2025
+ */
+
+#ifndef KNIGHT_TOUR_H
+#define KNIGHT_TOUR_H
+
+#include <stdbool.h>
+#include <stdlib.h>
+
+#define SIZE 8 /**< Board size. */
+typedef bool board_t[SIZE][SIZE];
+
+/**
+ * Knight move offsets
+ *
+ * Moves that a knight can make relative to the current position.
+ * For example,
+ * x += MOVES_X[0]; y += MOVES_Y[0]
+ * corresponds to one of the eight moves that a knight can make, where 'x' and
+ * 'y' represent the current position.
+ */
+#define MOVE_COUNT 8 /**< Number of moves that a knight can make */
+extern const int movesX[MOVE_COUNT];
+extern const int movesY[MOVE_COUNT];
+
+/** Determines whether a move is possible from a starting position.
+ *
+ * @param moveID One of the 8 moves that the knight wants to make [0, 7]
+ * @param x Current horizontal position
+ * @param y Current vertical position
+ * @param visited A two-dimensional array that represents the squares. If a
+ * value is positive, then the corresponding field was visited before.
+ * @return True if the move is possible, else false.
+ */
+bool isMovePossible(int moveID, int x, int y, const board_t visited);
+
+/** Attempts a tour by picking the first accessible square.
+ *
+ * @param startX Horizontal starting position on the board
+ * @param startY Vertical starting position on the board
+ * @return The number of visited squares
+ * @note An array is created for the attempt
+ */
+unsigned int tourGreedy(int startX, int startY);
+
+/** Attempts tours beginning from each square available on the board
+ * and annotates the number of visited squares like this:
+ *
+ * 15  8 15 15
+ * 10  6  4 15
+ *  8 10 14 14
+ * 14 14 14 11
+ */
+void greedyTourFromEachSquare();
+
+#endif
